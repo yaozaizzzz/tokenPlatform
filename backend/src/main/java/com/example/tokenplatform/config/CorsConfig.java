@@ -1,0 +1,4 @@
+package com.example.tokenplatform.config;
+import java.util.List;import org.springframework.context.annotation.*;import org.springframework.web.cors.*;import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+@Configuration public class CorsConfig {@Bean CorsConfigurationSource corsConfigurationSource(){CorsConfiguration c=new CorsConfiguration();c.setAllowedOriginPatterns(List.of("http://localhost:*","https://*.company.internal"));c.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("Authorization","Content-Type","X-Request-ID"));c.setExposedHeaders(List.of("X-Request-ID"));c.setAllowCredentials(true);c.setMaxAge(3600L);UrlBasedCorsConfigurationSource s=new UrlBasedCorsConfigurationSource();s.registerCorsConfiguration("/**",c);return s;}}
+

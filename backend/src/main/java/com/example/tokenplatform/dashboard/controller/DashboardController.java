@@ -1,0 +1,4 @@
+package com.example.tokenplatform.dashboard.controller;
+import com.example.tokenplatform.common.ApiResponse;import com.example.tokenplatform.dashboard.service.DashboardService;import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/dashboard") public class DashboardController {private final DashboardService s;public DashboardController(DashboardService s){this.s=s;}@GetMapping("/summary")ApiResponse<?> summary(){return ApiResponse.ok(s.summary());}@GetMapping("/trend")ApiResponse<?> trend(){return ApiResponse.ok(s.trend());}@GetMapping("/model-ranking")ApiResponse<?> model(){return ApiResponse.ok(s.modelRanking());}@GetMapping("/project-ranking")ApiResponse<?> project(){return ApiResponse.ok(s.projectRanking());}@GetMapping("/status-distribution")ApiResponse<?> status(){return ApiResponse.ok(s.status());}}
+

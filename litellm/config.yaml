@@ -1,0 +1,17 @@
+model_list:
+  - model_name: mock-model
+    litellm_params:
+      model: openai/mock-model
+      api_base: http://mock-llm:8000/v1
+      api_key: mock-not-secret
+  - model_name: deepseek-chat
+    litellm_params:
+      model: deepseek/deepseek-chat
+      api_key: os.environ/DEEPSEEK_API_KEY
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  timeout: 300
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+

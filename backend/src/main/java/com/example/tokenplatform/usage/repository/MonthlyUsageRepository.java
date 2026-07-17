@@ -1,0 +1,4 @@
+package com.example.tokenplatform.usage.repository;
+import com.example.tokenplatform.usage.entity.MonthlyUsage;import java.math.BigDecimal;import java.util.Optional;import org.springframework.data.jpa.repository.*;import org.springframework.data.repository.query.Param;
+public interface MonthlyUsageRepository extends JpaRepository<MonthlyUsage,Long>{Optional<MonthlyUsage> findByUsageMonthAndDimensionKey(String month,String dimensionKey);@Query("select coalesce(sum(u.totalTokens),0) from MonthlyUsage u where u.usageMonth=:month and u.projectId=:project and u.apiKeyId is null and u.modelId is null") long projectTokens(@Param("month")String month,@Param("project")Long project);@Query("select coalesce(sum(u.totalCost),0) from MonthlyUsage u where u.usageMonth=:month and u.projectId=:project and u.apiKeyId is null and u.modelId is null") BigDecimal projectCost(@Param("month")String month,@Param("project")Long project);}
+

@@ -1,0 +1,4 @@
+package com.example.tokenplatform.model.service;
+import com.example.tokenplatform.common.BusinessException;import com.example.tokenplatform.model.entity.*;import com.example.tokenplatform.model.repository.*;import org.springframework.http.HttpStatus;import org.springframework.stereotype.Service;
+@Service public class ModelResolver {private final ModelRepository models;private final ModelAliasRepository aliases;public ModelResolver(ModelRepository m,ModelAliasRepository a){models=m;aliases=a;}public Model resolve(String code,Long project){return models.findByModelCodeAndEnabledTrue(code).orElseGet(()->aliases.findFirstByAliasCodeAndProjectIdAndEnabledTrue(code,project).or(()->aliases.findFirstByAliasCodeAndProjectIdIsNullAndEnabledTrue(code)).flatMap(a->models.findById(a.getModelId())).filter(Model::getEnabled).orElseThrow(()->new BusinessException(40450,HttpStatus.NOT_FOUND,"模型不存在","model_not_found")));}}
+

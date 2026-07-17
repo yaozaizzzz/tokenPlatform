@@ -1,0 +1,4 @@
+package com.example.tokenplatform.auth.controller;
+import com.example.tokenplatform.auth.dto.AuthDtos.*;import com.example.tokenplatform.auth.service.AuthService;import com.example.tokenplatform.common.ApiResponse;import jakarta.validation.Valid;import java.util.Map;import org.springframework.security.core.Authentication;import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/auth") public class AuthController {private final AuthService service;public AuthController(AuthService s){service=s;}@PostMapping("/login")ApiResponse<TokenResponse> login(@Valid @RequestBody LoginRequest r){return ApiResponse.ok(service.login(r));}@PostMapping("/refresh")ApiResponse<TokenResponse> refresh(@Valid @RequestBody RefreshRequest r){return ApiResponse.ok(service.refresh(r));}@GetMapping("/me")ApiResponse<Me> me(Authentication a){return ApiResponse.ok(service.me(a));}@PostMapping("/logout")ApiResponse<?> logout(){return ApiResponse.ok(Map.of());}}
+

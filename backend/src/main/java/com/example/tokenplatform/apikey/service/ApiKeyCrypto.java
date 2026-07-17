@@ -1,0 +1,4 @@
+package com.example.tokenplatform.apikey.service;
+import java.nio.charset.StandardCharsets;import java.security.*;import java.util.HexFormat;import java.util.Base64;import org.springframework.stereotype.Component;
+@Component public class ApiKeyCrypto {private final SecureRandom random=new SecureRandom();public String generate(){byte[] b=new byte[24];random.nextBytes(b);return "sk-tp-"+Base64.getUrlEncoder().withoutPadding().encodeToString(b);}public String hash(String key){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key.getBytes(StandardCharsets.UTF_8)));}catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}}public String prefix(String key){return key.substring(0,Math.min(13,key.length()));}public String mask(String key){return key.length()<8?"****":key.substring(0,Math.min(10,key.length()))+"****"+key.substring(key.length()-4);}}
+

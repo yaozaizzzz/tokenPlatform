@@ -1,0 +1,4 @@
+package com.example.tokenplatform.usage;
+import com.example.tokenplatform.usage.service.*;import java.math.BigDecimal;import org.junit.jupiter.api.Test;import static org.assertj.core.api.Assertions.*;
+class CostAndQuotaTest {@Test void calculatesWithBigDecimalAtEightDecimals(){var c=new CostCalculator().cost(10,5,new BigDecimal("1.00000000"),new BigDecimal("2.00000000"));assertThat(c.input()).isEqualByComparingTo("0.00001000");assertThat(c.output()).isEqualByComparingTo("0.00001000");assertThat(c.total()).isEqualByComparingTo("0.00002000");}@Test void zeroMeansUnlimitedAndBoundariesReject(){QuotaPolicy q=new QuotaPolicy();assertThat(q.exceeded(0,999,BigDecimal.ZERO,new BigDecimal("999"))).isFalse();assertThat(q.exceeded(100,100,BigDecimal.ZERO,BigDecimal.ZERO)).isTrue();assertThat(q.exceeded(0,0,new BigDecimal("10"),new BigDecimal("10"))).isTrue();}}
+

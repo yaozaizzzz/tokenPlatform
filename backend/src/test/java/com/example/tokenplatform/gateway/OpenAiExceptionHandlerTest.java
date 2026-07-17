@@ -1,0 +1,3 @@
+package com.example.tokenplatform.gateway.controller;
+import com.example.tokenplatform.common.BusinessException;import com.example.tokenplatform.gateway.controller.OpenAiExceptionHandler;import java.util.Map;import org.junit.jupiter.api.Test;import org.springframework.http.HttpStatus;import static org.assertj.core.api.Assertions.*;
+class OpenAiExceptionHandlerTest {@Test void mapsRateLimitToOpenAiShape(){var r=new OpenAiExceptionHandler().business(new BusinessException(1,HttpStatus.TOO_MANY_REQUESTS,"Rate limit exceeded","rpm_limit_exceeded"));assertThat(r.getStatusCode().value()).isEqualTo(429);assertThat(((Map<?,?>)r.getBody()).get("error")).isInstanceOf(Map.class);}}

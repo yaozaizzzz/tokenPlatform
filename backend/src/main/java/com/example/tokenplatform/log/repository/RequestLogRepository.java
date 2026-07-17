@@ -1,0 +1,4 @@
+package com.example.tokenplatform.log.repository;
+import com.example.tokenplatform.log.entity.RequestLog;import java.time.Instant;import java.util.Optional;import org.springframework.data.domain.*;import org.springframework.data.jpa.repository.*;import org.springframework.data.repository.query.Param;
+public interface RequestLogRepository extends JpaRepository<RequestLog,Long>{Optional<RequestLog> findByRequestId(String id);boolean existsByProjectId(Long projectId);@Query("select l from RequestLog l where (:projectId is null or l.projectId=:projectId) and (:status is null or l.status=:status) and (:start is null or l.createdAt>=:start) and (:end is null or l.createdAt<:end)") Page<RequestLog> search(@Param("projectId")Long projectId,@Param("status")String status,@Param("start")Instant start,@Param("end")Instant end,Pageable pageable);}
+

@@ -1,0 +1,4 @@
+package com.example.tokenplatform.apikey.dto;
+import jakarta.validation.constraints.*;import java.math.BigDecimal;import java.time.Instant;
+public final class ApiKeyDtos {private ApiKeyDtos(){}public record Save(@NotBlank @Size(max=128)String keyName,@NotNull Long projectId,@Min(0)Long monthlyTokenLimit,@DecimalMin("0")BigDecimal monthlyCostLimit,@Min(1)@Max(100000)Integer rpmLimit,@Min(1)@Max(10000)Integer concurrencyLimit,Instant expiresAt){}public record View(Long id,String keyName,String keyPrefix,Long projectId,Long monthlyTokenLimit,BigDecimal monthlyCostLimit,Integer rpmLimit,Integer concurrencyLimit,Instant expiresAt,Instant lastUsedAt,String status){}public record Created(Long id,String keyName,String apiKey,String warning){}public record Status(@Pattern(regexp="ENABLED|DISABLED")String status){} }
+

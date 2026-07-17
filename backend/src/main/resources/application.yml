@@ -1,0 +1,38 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+  max-http-request-header-size: 32KB
+spring:
+  application.name: token-platform-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/token_platform?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC}
+    username: ${DB_USERNAME:token_platform}
+    password: ${DB_PASSWORD:change_me}
+    hikari: { connection-timeout: 10000, maximum-pool-size: 20 }
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties.hibernate.jdbc.time_zone: UTC
+  flyway: { enabled: true, locations: classpath:db/migration }
+  data.redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    timeout: 2s
+  servlet.multipart.max-request-size: 10MB
+app:
+  jwt:
+    secret: ${JWT_SECRET:change_to_a_long_random_string_at_least_32_bytes}
+    access-expire-seconds: ${JWT_ACCESS_EXPIRE_SECONDS:7200}
+    refresh-expire-seconds: ${JWT_REFRESH_EXPIRE_SECONDS:604800}
+  channel-encryption-key: ${CHANNEL_ENCRYPTION_KEY:change_to_exactly_32_byte_key!!}
+  litellm:
+    base-url: ${LITELLM_BASE_URL:http://localhost:4000/v1}
+    master-key: ${LITELLM_MASTER_KEY:change_me}
+management:
+  endpoints.web.exposure.include: health,info,prometheus
+  endpoint.health.show-details: when_authorized
+  health.redis.enabled: true
+  metrics.tags.application: token-platform
+springdoc.swagger-ui.path: /swagger-ui.html
+logging.config: classpath:logback-spring.xml
+

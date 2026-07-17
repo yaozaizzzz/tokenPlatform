@@ -1,0 +1,4 @@
+package com.example.tokenplatform.monitoring;
+import java.time.Duration;import org.springframework.boot.actuate.health.*;import org.springframework.stereotype.Component;import org.springframework.web.reactive.function.client.WebClient;
+@Component("liteLlm") public class LiteLlmHealthIndicator implements HealthIndicator {private final WebClient client;public LiteLlmHealthIndicator(WebClient liteLlmWebClient){client=liteLlmWebClient;}public Health health(){try{int status=client.get().uri("/models").retrieve().toBodilessEntity().block(Duration.ofSeconds(3)).getStatusCode().value();return status<500?Health.up().withDetail("status",status).build():Health.down().withDetail("status",status).build();}catch(Exception e){return Health.down().withDetail("error",e.getClass().getSimpleName()).build();}}}
+
